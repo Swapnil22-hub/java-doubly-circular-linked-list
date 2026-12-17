@@ -2,7 +2,7 @@
 
 Java solutions for the **Doubly and Circular Linked List** worksheet (20 questions) from the BTCS201 Java Programming lab.
 
-**Author:** [Your Name] · **USN:** [Your USN] · **College:** S-VYASA, Bengaluru
+**Author:** [Swapnil Shende ] · 
 
 ## Repository Structure
 
