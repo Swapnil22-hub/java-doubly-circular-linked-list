@@ -2,7 +2,7 @@
 
 Java solutions for the **Doubly and Circular Linked List** worksheet (20 questions) from the BTCS201 Java Programming lab.
 
-**Author:** [Swapnil Shende ] · 
+**Author:** [Swapnil Shende](https://github.com/Swapnil22-hub)
 
 ## Repository Structure
 
@@ -83,3 +83,7 @@ Output:
 10 20 30 40 50
 50 40 30 20 10
 ```
+
+## Continuous Integration
+
+GitHub Actions automatically compiles all 20 Java files across `PartA-Doubly-Linked-List` and `PartB-Circular-Linked-List` and runs smoke tests on every push and pull request to `main` via [`.github/workflows/java-ci.yml`](.github/workflows/java-ci.yml).
