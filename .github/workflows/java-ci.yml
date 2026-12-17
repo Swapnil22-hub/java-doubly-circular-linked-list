@@ -1,0 +1,44 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compile Part A and Part B solutions
+        run: |
+          mkdir -p build/partA build/partB
+          javac -d build/partA PartA-Doubly-Linked-List/*.java
+          javac -d build/partB PartB-Circular-Linked-List/*.java
+
+      - name: Run smoke tests
+        run: |
+          out1=$(printf "5\n10 20 30 40 50\n" | java -cp build/partA Q01_CreateAndPrintDoublyLinkedList)
+          expected1=$(printf "10 20 30 40 50\n50 40 30 20 10")
+          if [ "$out1" != "$expected1" ]; then
+            echo "Q01 failed: got '$out1'"
+            exit 1
+          fi
+
+          out20=$(printf "5 2\n" | java -cp build/partB Q20_FindWinnerOfCircularGame)
+          if [ "$out20" != "3" ]; then
+            echo "Q20 failed: got '$out20'"
+            exit 1
+          fi
+
+          echo "All smoke tests passed!"
